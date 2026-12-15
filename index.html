@@ -412,7 +412,7 @@ const renderFood=async()=>{const data=await loadTrips();const td=today();const F
  const list=el('div','fplist');
  places.forEach(p=>{const N=NIGHT[p.day];const r=el('div','fpl'+(fsel===p.name?' open':''));r.dataset.k=p.name;
   const top=el('div','fpt');const ph=el('div','fpp');if(p.photo)ph.style.backgroundImage='url('+p.photo+')';else{ph.style.background='linear-gradient(135deg,'+N[1]+','+N[2]+')';ph.innerHTML=fsvg(FORK,22,'#fff')}top.append(ph);
-  const tx=el('div','fpx');const nm=el('div','fpn',p.name);if(!p.sure)nm.append(el('span','fbadge lk','Likely'));tx.append(nm);
+  const tx=el('div','fpx');const nm=el('div','fpn',p.name);tx.append(nm);
   tx.append(el('div','fpk',[p.kind&&p.kind.replace(/\s*·\s*\$\d+.*/,''),p.area].filter(Boolean).join(' · ')));
   const meta=el('div','fpm');p.when.forEach(w=>{const t=el('span','fwhen',w);const dd=NIGHT[w.slice(0,3)];t.style.color=dd[2];meta.append(t)});if(p.mi!=null){const hf=howFar(p.mi);const t=el('span','fdist');t.innerHTML=fsvg(hf.ic,12);t.append(hf.t);meta.append(t)}tx.append(meta);top.append(tx);
   r.append(top);
@@ -425,7 +425,7 @@ const renderFood=async()=>{const data=await loadTrips();const td=today();const F
  const cof=[];c.f.visits.forEach(v=>(v.coffee||[]).forEach(k=>{let p=cof.find(x=>x.name===k.name);if(!p){p=Object.assign({},k,{when:[]});cof.push(p)}const w=new Date(k.date+'T12:00').toLocaleDateString('en-US',{weekday:'short'})+' · '+v.label;if(!p.when.includes(w))p.when.push(w);if(k.sure!==false)p.sure=true}));
  if(cof.length){const ch=el('div','fsh');ch.append(el('b','','Coffee'),el('span','',cof.length+(cof.length===1?' spot':' spots')));view.append(ch);const cl=el('div','fplist');
   cof.forEach(p=>{if(H&&H.ll&&p.ll)p.mi=geo(H.ll,p.ll).mi;const r=el('div','fpl');const top=el('div','fpt');const ph=el('div','fpp');ph.style.background='linear-gradient(135deg,#c08552,#7b4a2b)';ph.innerHTML=fsvg(CUP,22,'#fff');top.append(ph);
-   const tx=el('div','fpx');const nm=el('div','fpn',p.name);if(!p.sure)nm.append(el('span','fbadge lk','Likely'));tx.append(nm,el('div','fpk',[p.kind,p.area].filter(Boolean).join(' · ')));
+   const tx=el('div','fpx');const nm=el('div','fpn',p.name);tx.append(nm,el('div','fpk',[p.kind,p.area].filter(Boolean).join(' · ')));
    const meta=el('div','fpm');p.when.forEach(w=>{const t=el('span','fwhen',w);t.style.color='#9a5b2e';meta.append(t)});if(p.mi!=null){const hf=howFar(p.mi);const t=el('span','fdist');t.innerHTML=fsvg(hf.ic,12);t.append(hf.t);meta.append(t)}tx.append(meta);top.append(tx);r.append(top);
    const ac=el('div','fca');ac.append(ilink('fbt','pin','Maps','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+', '+p.addr)),ilink('fbt','car','Uber','https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]='+encodeURIComponent(p.addr||'')+'&dropoff[nickname]='+encodeURIComponent(p.name)));const acw=el('div','fpact');acw.append(ac);r.append(acw);cl.append(r)});
   view.append(cl)}
